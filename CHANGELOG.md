@@ -105,6 +105,18 @@
 
 ### Changed
 
+- `AGENTS.md`: added an **Asking questions** section instructing agents to
+  ask the user instead of guessing when a request is ambiguous,
+  underspecified, or conflicts with existing code/docs/conventions and the
+  answer would change the work. Investigate the repo first and only ask
+  about intent, preferences, or trade-offs not determinable locally; batch
+  related questions with options and a recommended default, wait on
+  blocking questions, and state assumptions for non-blocking details; ask
+  before destructive or hard-to-reverse steps (deleting/overwriting tracked
+  files, discarding uncommitted work, renaming/removing public
+  entities/cvars/keys, pushing/publishing, changing remotes/history)
+  unless explicitly instructed; don't ask about routine reversible steps
+  or anything the docs already prescribe.
 - Git remotes + `AGENTS.md`: completed the hard fork from Vera Visions
   Nuclide in git config (the fork itself was declared when the LLM ban was
   removed from `Documentation/Contributing.md`, but `origin` still pointed

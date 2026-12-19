@@ -5,6 +5,37 @@ gitignored `ThirdParty/fteqw/`). Only in-tree game is `base/` (“Mass Melee”,
 `base/PROJECT`); other games are external checkouts dropped at the root
 (gitignored names in `.gitignore`) and selected with `GAME=<dir>`.
 
+## Asking questions
+
+- **Ask instead of guessing when the answer changes the work.** If a
+  request is ambiguous, underspecified, or admits two or more plausible
+  interpretations with materially different outcomes (scope, target
+  game/module, entity/cvar/API names, architecture, behaviour, assets, or
+  build/run steps), ask the user before implementing — do not silently pick
+  one interpretation and build on the guess. The same applies when the
+  request conflicts with existing code, docs, or conventions in this file:
+  surface the conflict and ask which wins rather than silently overriding
+  either side.
+- **Investigate first, ask second.** Check what the repo already answers —
+  read the relevant files, `Documentation/`, `*.src` includelists, and
+  `git status`/`git log` — before asking. Only ask about intent,
+  preferences, trade-offs, or facts that cannot be determined locally.
+- **Ask early and in one batch.** Group related questions together, offer
+  concrete options with a recommended default where there is one, and say
+  briefly why each answer matters. For blocking questions, wait for the
+  reply before proceeding. For non-blocking details, state the assumption
+  you are proceeding on, choose the reversible option, and flag it in your
+  final reply so the user can correct it.
+- **Ask before destructive or hard-to-reverse steps** — deleting or
+  overwriting files or tracked artifacts, discarding uncommitted work,
+  renaming/removing public entities, cvars, or keys, pushing or publishing,
+  or changing remotes/history — unless the user already explicitly
+  instructed that exact step.
+- **Don't ask about routine reversible steps** the request already implies
+  (reading files, running a focused compile) or about anything this file
+  or the docs already prescribe. Don't use a question to delay when the
+  evidence in the repo is clear.
+
 ## Build & verify
 
 - No test suite, linter, or CI. Verification = a successful `fteqcc` compile of
