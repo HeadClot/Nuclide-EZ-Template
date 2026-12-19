@@ -82,6 +82,44 @@ against it.  The output will normally be something along the lines of
 
 @note The name can be changed by passing **NAME=YourGame** to the `make` program, or by placing a file named `PROJECT` in your game directory with a short name on the first line.
 
+### Building on Windows with the .bat launchers {#build-windows-bat}
+
+On Windows the branded builds above are wrapped by launchers in the
+`bat\` folder at the repo root. Each one finds MSYS2 (`MSYS2_ROOT` or
+`C:\msys64`) or Git Bash and runs the corresponding steps in
+`Tools/build.sh` there (the Makefile needs a POSIX shell;
+`cmd`/PowerShell alone cannot run it). They resolve the repo root as the
+parent of their own folder, so they work from any cwd (double-click,
+relative or full-path invocation alike):
+
+- **`bat\setup.bat [win64|win32|linux64|linux32]`** — one-time bootstrap
+  (default `win64`): MSYS2 packages for the OS (`gcc`/`pkg-config`, via
+  `winget` if MSYS2 is missing entirely), the `ThirdParty/fteqw` clone,
+  `fteqcc` at the root, and engine `makelibs`. Idempotent — safe to re-run.
+- **`bat\build-debug.bat [engine|dedicated|all] [win64|win32|linux64|linux32] [debug] [game]`**
+  and **`bat\build-release.bat [engine|dedicated|all] [win64|win32|linux64|linux32] [release] [game]`**
+  — build the client engine **and** the dedicated server (`m-dbg`/`sv-dbg`
+  resp. `m-rel`/`sv-rel`; `engine`/`dedicated` narrows to one binary),
+  defaulting to `win64` and the `base` game. The game can also be given as
+  `GAME=<game>`. Outputs land at the repo root as `<Name>_x64[.exe]` /
+  `<Name>_x86[.exe]` (dedicated: `<Name>DS_...`), with `<Name>` from
+  `<game>/PROJECT`; both build types use the same filenames, so a release
+  build replaces the debug binaries. `NUCLIDE_BATCH_NOPAUSE=1` disables the
+  pause when double-clicked (scripts/CI).
+- **`bat\newproject.bat`** (no arguments) — scaffolds a new game project from
+  the `base\` template. Run it and answer two prompts: the new folder name
+  (plain name at the repo root) and the display name written to `PROJECT`
+  etc. (blank = use the folder name; spaces allowed, e.g. `Mass Melee`).
+  It refuses to overwrite an existing path, creates the content
+  directories empty, and verification-builds the scaffold.
+
+There is no longer a general-purpose `build.bat`: game logic, docs and
+the other former targets are built with the `make` targets above (in a
+POSIX shell on Windows, e.g. MSYS2/Git Bash) — `Tools/build.sh` still
+accepts them when invoked directly with `NUCLIDE_TARGET` set. To rename
+an *existing* game/engine binary instead of scaffolding a new one, just
+edit the first line of `<game>/PROJECT`.
+
 ### Building plugins {#build-plugins}
 
 You can build plugins for your game by specifying **NATIVE_PLUGINS** as an argument to the `make` command, like so:
@@ -104,6 +142,15 @@ make dedicated GAME=yourgame
 
 And it will, much like a branded build, compile a dedicated binary specific to your game configuration.
 
+
+## Cleaning Build Outputs {#clean-outputs}
+
+On Windows, cleaning is split in two (mirroring the Makefile's `clean-game` / `clean-engine` targets), and neither script needs MSYS2/Git Bash, GNU make or `fteqcc` — deleting files is plain cmd:
+
+- **`bat\clean.bat`** removes compiled game logic: `bat\clean.bat` cleans all modules for `base\`; `bat\clean.bat <game>` or `bat\clean.bat <module> [game]` (`game`, `client`, `server`, `menu`, `hud`, `rules`, `maps`; `mapc` aliases `maps`) cleans one game/module, e.g. `bat\clean.bat client wastes`. Per module it removes the `.dat`/`.lno` outputs (`progs`, `csprogs`, `menu`, `hud`, plus `progs\*.dat` for rules and `maps\*.dat` for map progs — `.bsp`/`.mdl` content is untouched) and the matching QC core dumps.
+- **`bat\clean-engine.bat`** removes the branded engine binaries `bat\build-debug.bat`/`bat\build-release.bat` copy to the repo root (`<Name>_x64[.exe]`, `<Name>_x86[.exe]`, dedicated `<Name>DS_...`, with `<Name>` from `<game>\PROJECT`). Plain `bat\clean-engine.bat` removes all variants for `base\`; `bat\clean-engine.bat engine|dedicated [win64|win32|linux64|linux32] [debug|release] [game]` narrows client/dedicated and architecture exactly as `bat\build-debug.bat`/`bat\build-release.bat` build them (the `debug`/`release` token is accepted but ignored — both land on the same filename).
+
+Both take the game as a positional argument or in `GAME=<game>` form like `bat\build-debug.bat`, are idempotent (nothing present is success), and exit non-zero if a file cannot be deleted (e.g. the engine is running). Stock engine binaries at the root (`fteqw[.exe]`), `fteqcc[.exe]` and intermediates under `ThirdParty/fteqw/engine/debug|release` are left alone; clean the intermediates with `make -C ThirdParty/fteqw/engine clean` in a POSIX shell. Note the Makefile's `make clean-game` misses the `hud`, rules and map outputs — use `bat\clean.bat` for a complete game-logic clean.
 
 ## Building the Level Editor {#build-editor}
 

@@ -1,4 +1,4 @@
-# Getting started
+# Getting started {#gettingstarted}
 
 ## How to get the latest version {#how}
 

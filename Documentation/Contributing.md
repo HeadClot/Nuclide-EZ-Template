@@ -1,4 +1,4 @@
-# Contributing
+# Contributing {#contributing}
 
 If you'd like to contribute code: Awesome.
 There's just 1 very small requirement.

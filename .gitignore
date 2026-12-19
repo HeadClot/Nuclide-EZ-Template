@@ -5,7 +5,7 @@ ThirdParty/
 
 # Tools
 
-fteqcc
+fteqcc*
 fteqw
 imgtool
 vmap
@@ -46,9 +46,67 @@ ssqccore.txt
 *.way
 
 # Binary files
+# Compiled executables, shared/static libraries, object files, debug
+# symbols, installers and archives. Game asset formats (.mdl, .bsp,
+# .png, .tga, .wav, ...) are tracked source assets and intentionally
+# not listed; *.bin/*.scr likewise stay unignored (tracked assets
+# boombox.bin, settings.scr/user.scr use those extensions).
+
 *_x86*
 *_x64*
+*.7z
+*.a
+*.apk
+*.app/
+*.appimage
+*.AppImage
+*.cab
+*.class
+*.com
+*.deb
 *.dll
+*.DLL
+*.dmg
+*.drv
+*.dSYM/
+*.dwp
+*.dylib
+*.elf
+*.exe
+*.EXE
+*.exp
+*.gch
+*.idb
+*.ilk
+*.ipa
+*.ipch
+*.jar
+*.ko
+*.la
+*.lib
+*.lo
+*.msi
+*.o
+*.obj
+*.ocx
+*.out
+*.pch
+*.pdb
+*.pyc
+*.rar
+*.rpm
+*.so
+*.so.*
+*.sys
+*.tar
+*.tar.bz2
+*.tar.gz
+*.tar.xz
+*.tgz
+*.war
+*.wasm
+*.zip
+__pycache__/
 
 # Known Games and Mods
 #
