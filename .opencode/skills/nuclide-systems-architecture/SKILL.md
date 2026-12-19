@@ -8,7 +8,7 @@ description: Planning Nuclide features and systems before code — VM split, cla
 Plan a feature/system/entity/gamemode *before* code: placement, shape, state
 ownership, networking channel, files and includelists, and milestones with
 verification. The output is a plan someone can implement without re-deciding
-the basics. Sibling skill `nuclide-grill-me` attacks the plan once drafted —
+the basics. Sibling skill `grill-me` attacks the plan once drafted —
 offer it at the end; don't grill inside the plan itself.
 
 Pointers (read the relevant ones, don't restate them): `AGENTS.md`,
@@ -150,7 +150,7 @@ invent test commands.
 ### 11. Open decisions
 
 Only owner-owned items (scope cuts, gameplay tuning, MP requirement), each with
-a recommended default. Close by offering `nuclide-grill-me` on the plan.
+a recommended default. Close by offering `grill-me` on the plan.
 
 ## Output template
 

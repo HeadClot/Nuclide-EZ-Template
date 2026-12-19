@@ -4,6 +4,22 @@
 
 ### Added
 
+- `.opencode/skills/grill-me/SKILL.md` (`grill-me`): general-purpose
+  adversarial review skill replacing `nuclide-grill-me` (see Removed).
+  Keeps the evidence-led method (inspect-first recon, Fact/Inference/
+  Opinion/Unknown labels, findings-then-questions output shape,
+  3–5 owner questions per round with a recommended answer, decision
+  log, grilling ≠ fixing) and six universal attack passes (intent &
+  fit, correctness, trust boundaries, state/data/contracts,
+  performance & sync, build/docs/ship), with host-specific recon
+  annexes applied only when the target matches: Nuclide QuakeC in this
+  repo (VMs/`*.src` includelists, networking trio, `/*!QUAKED`/
+  `entities.def` contract — pointing at `AGENTS.md` and the sibling
+  `nuclide-systems-architecture`/`nuclide-windows-build` skills instead
+  of restating them) and FTEQW engine C/C++ (`engine/{common,client,
+  server,qclib}`, renderer backends, `engine/Makefile`/CMake,
+  `documentation/`/`specs/`). Verification is each host repo's own
+  prescribed check, named per finding.
 - `bat\clean.bat` and `bat\clean-engine.bat`: Windows cleaners for build
   outputs, split like the Makefile's `clean-game`/`clean-engine`. Unlike
   `build.bat` they are pure cmd (no MSYS2/Git Bash, GNU make or `fteqcc`
@@ -214,3 +230,13 @@
   argument at the cmd/MSYS2 CRT layer; a literal `%` is eaten by batch
   percent expansion), so `build.bat` is now a thin launcher that finds the
   shell, parses arguments, and runs `exec sh <root>/Tools/build.sh`.
+
+### Removed
+
+- `.opencode/skills/nuclide-grill-me/SKILL.md` (`nuclide-grill-me`):
+  removed, superseded by the general-purpose `grill-me` skill (see
+  Added). Its Nuclide-specific attack passes now live as a conditional
+  annex in `grill-me` so the method also applies outside Nuclide (e.g.
+  FTEQW engine work). The two references in
+  `.opencode/skills/nuclide-systems-architecture/SKILL.md` now point at
+  `grill-me`.
