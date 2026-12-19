@@ -57,7 +57,7 @@ Host annexes — apply only the one that matches the target:
 - **Nuclide QuakeC (this repo)** — Pointers: `AGENTS.md`,
   `Documentation/CodingStyle.md`, `Documentation/Classes.md`,
   `Documentation/Networking.md`, `Documentation/Progs.md`; sibling skills
-  `nuclide-systems-architecture` (use it when the grill finds a redesign,
+  `systems-architecture` (use it when the grill finds a redesign,
   not a patch) and `nuclide-windows-build`. Map: VM(s)/`.dat` and `*.src`
   includelist order; `#ifdef SERVER/CLIENT/MENU` guards; networking trio
   (`EvaluateEntity`/`SendEntity`/`ReceiveEntity`) and `flChanged` flags;

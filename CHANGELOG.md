@@ -4,6 +4,23 @@
 
 ### Added
 
+- `.opencode/skills/systems-architecture/SKILL.md`
+  (`systems-architecture`): general planning skill replacing
+  `nuclide-systems-architecture` (see Removed). Same plan-before-code
+  workflow (frame, recon, placement, shape, state ownership/channel,
+  build inclusion, config, docs, landmines, vertical-slice milestones,
+  open decisions, closing offer of `grill-me`), generalised over two
+  hosts with per-host annexes applied only when the target matches:
+  Nuclide QuakeC (placement `src/` vs `<game>/src/` vs external
+  `GAME=`, VM(s)/`progs.src` includelists, `PREDICTED_*`/`sendevent`
+  channel table, `/*!QUAKED`/`entities.def` contract, `autocvar_*`/
+  decls) and FTEQW engine C/C++ (placement in
+  `engine/{common,client,server,qclib}`/`plugins/`/`fteqtv/`, targets
+  and `engine/common/config_*.h` configs/`FTE_TARGET` variants, builtin
+  and plugin mechanisms, `protocol.h` send/parse compatibility,
+  `engine/Makefile` `*_OBJECTS`/CMake inclusion, GPL2 engine licence).
+  Cross-host features must plan both sides of the seam (e.g. engine
+  builtin plus its Nuclide caller) in one document.
 - `.opencode/skills/grill-me/SKILL.md` (`grill-me`): general-purpose
   adversarial review skill replacing `nuclide-grill-me` (see Removed).
   Keeps the evidence-led method (inspect-first recon, Fact/Inference/
@@ -15,7 +32,7 @@
   annexes applied only when the target matches: Nuclide QuakeC in this
   repo (VMs/`*.src` includelists, networking trio, `/*!QUAKED`/
   `entities.def` contract — pointing at `AGENTS.md` and the sibling
-  `nuclide-systems-architecture`/`nuclide-windows-build` skills instead
+  `systems-architecture`/`nuclide-windows-build` skills instead
   of restating them) and FTEQW engine C/C++ (`engine/{common,client,
   server,qclib}`, renderer backends, `engine/Makefile`/CMake,
   `documentation/`/`specs/`). Verification is each host repo's own
@@ -240,3 +257,11 @@
   FTEQW engine work). The two references in
   `.opencode/skills/nuclide-systems-architecture/SKILL.md` now point at
   `grill-me`.
+- `.opencode/skills/nuclide-systems-architecture/SKILL.md`
+  (`nuclide-systems-architecture`): removed, superseded by the
+  general-purpose `systems-architecture` skill (see Added). Its
+  Nuclide placement/VM/channel/entity/build guidance now lives as the
+  Nuclide annex in `systems-architecture`, alongside the new FTEQW
+  annex; the reference in `.opencode/skills/grill-me/SKILL.md` and the
+  sibling name in the `grill-me` entry above now point at
+  `systems-architecture`.
