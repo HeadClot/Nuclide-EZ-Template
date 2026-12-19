@@ -94,8 +94,28 @@ gitignored `ThirdParty/fteqw/`). Only in-tree game is `base/` (“Mass Melee”,
   changed) in the same piece of work, then re-run `doxygen` to verify it
   still builds with no new warnings from your pages. Docs must not lag code.
 - Upstream contribution policy (`Documentation/Contributing.md`): code must be
-  the author’s own and LLM-generated code is stated unwelcome for contributions
-  (copyright) — check it before preparing an upstream contribution.
+  the author’s own — see **Git & milestones** below: this fork no longer
+  submits upstream, so that policy does not gate work here.
+
+## Git & milestones
+
+- **This is a hard fork of Vera Visions Nuclide.** `origin` is MassBattle
+  (`https://github.com/HeadClot/MassBattle.git`, branch `main`); Vera Visions
+  is kept only as the fetch-only `upstream` remote
+  (`https://github.com/VeraVisions/nuclide.git`) with its push URL disabled.
+  Never `git push upstream` and never prepare upstream contributions/PRs.
+  If `git remote -v` or `git config branch.main.remote` ever point a push at
+  Vera Visions again, fix the remotes/tracking before pushing — a plain
+  `git push` must only ever reach MassBattle.
+- **Commit after every milestone.** A milestone is a piece of work that
+  verifies (successful `fteqcc` compile of the touched module(s)) with its
+  docs and `CHANGELOG.md` entries already updated in the same piece of work.
+  Commit it before starting the next milestone — do not let several
+  milestones pile up uncommitted, and do not commit half-finished or
+  unverified work just to satisfy this rule. Check `git status`/`git diff`
+  first: tracked `*.dat`/`default_cvar.cfg` artifacts dirtied by a rebuild
+  are kept or reverted deliberately, never swept into a milestone commit
+  by accident.
 
 ## Changelog
 
